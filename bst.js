@@ -108,6 +108,45 @@ class Tree {
       }
     }
   }
+
+  // Helper function for deleting a node in the tree
+  #getSuccessor(current) {
+    current = current.right;
+    while (current !== null && current.left !== null) {
+      current = current.left;
+    }
+    return current;
+  }
+
+  deleteItem(value, currentNode = this.root) {
+    if (currentNode === null) {
+      return currentNode;
+    }
+
+    // We haven't found the value for current node
+    if (value < currentNode.value) {
+      currentNode.left = this.deleteItem(value, currentNode.left);
+    } else if (value > currentNode.value) {
+      currentNode.right = this.deleteItem(value, currentNode.right); 
+    }
+
+    // We have found the value at current node
+    else {
+      // Node with 0 or 1 child
+      if (currentNode.left === null) {
+        return currentNode.right; 
+      }
+      if (currentNode.right === null) {
+        return currentNode.left; 
+      }
+
+      // Node with 2 children
+      const successor = this.#getSuccessor(currentNode); 
+      currentNode.value = successor.value; 
+      currentNode.right = this.deleteItem(successor.value, currentNode.right); 
+    }
+    return currentNode; 
+  }
 }
 
 export { Tree };
