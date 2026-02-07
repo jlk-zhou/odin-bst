@@ -8,3 +8,9 @@ const target = 4
 tree.deleteItem(target); 
 console.log(`------Deleted ${target} from the tree------`)
 tree.print(); 
+
+function timesTwo(n) {
+  console.log(n * 2); 
+}
+
+tree.levelOrderForEach(timesTwo)
