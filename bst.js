@@ -99,54 +99,117 @@ class Tree {
     if (value < currentNode.value) {
       currentNode.left = this.deleteItem(value, currentNode.left);
     } else if (value > currentNode.value) {
-      currentNode.right = this.deleteItem(value, currentNode.right); 
+      currentNode.right = this.deleteItem(value, currentNode.right);
     }
 
     // We have found the value at current node
     else {
       // Node with 0 or 1 child
       if (currentNode.left === null) {
-        return currentNode.right; 
+        return currentNode.right;
       }
       if (currentNode.right === null) {
-        return currentNode.left; 
+        return currentNode.left;
       }
 
       // Node with 2 children
-      const successor = this.#getSuccessor(currentNode); 
-      currentNode.value = successor.value; 
-      currentNode.right = this.deleteItem(successor.value, currentNode.right); 
+      const successor = this.#getSuccessor(currentNode);
+      currentNode.value = successor.value;
+      currentNode.right = this.deleteItem(successor.value, currentNode.right);
     }
-    return currentNode; 
+    return currentNode;
   }
 
   levelOrderForEach(callback) {
     if (!callback || typeof callback !== "function") {
-      throw new Error("Callback function expected")
+      throw new Error("Callback function expected");
     }
 
-    const queue = []; 
+    const queue = [];
 
-    let currentNode = this.root; 
-    if (currentNode === null) return; 
-    queue.push(currentNode); 
+    let currentNode = this.root;
+    if (currentNode === null) return;
+    queue.push(currentNode);
 
     while (queue.length !== 0) {
-      currentNode = queue.shift(); 
-      callback(currentNode.value); 
-      if (currentNode.left) queue.push(currentNode.left); 
-      if (currentNode.right) queue.push(currentNode.right); 
+      currentNode = queue.shift();
+      callback(currentNode.value);
+      if (currentNode.left) queue.push(currentNode.left);
+      if (currentNode.right) queue.push(currentNode.right);
     }
   }
 
+  inOrderForEach(callback, currentNode = this.root) {
+    if (!callback || typeof callback !== "function") {
+      throw new Error("Callback function expected");
+    }
+
+    // Base case: stop if we reach the bottom
+    if (!currentNode) return;
+
+    // Recursive step
+    this.inOrderForEach(callback, currentNode.left);
+    callback(currentNode.value);
+    this.inOrderForEach(callback, currentNode.right);
+  }
+
+  preOrderForEach(callback, currentNode = this.root) {
+    if (!callback || typeof callback !== "function") {
+      throw new Error("Callback function expected");
+    }
+
+    // Base case: stop if we reach the bottom
+    if (!currentNode) return;
+
+    // Recursive step
+    callback(currentNode.value);
+    this.preOrderForEach(callback, currentNode.left);
+    this.preOrderForEach(callback, currentNode.right);
+  }
+
+  postOrderForEach(callback, currentNode = this.root) {
+    if (!callback || typeof callback !== "function") {
+      throw new Error("Callback function expected");
+    }
+
+    // Base case: stop if we reach the bottom
+    if (!currentNode) return;
+
+    // Recursive step
+    this.postOrderForEach(callback, currentNode.left);
+    this.postOrderForEach(callback, currentNode.right);
+    callback(currentNode.value);
+  }
+
+  height(value) {
+    // Find the corresponding node for the value
+    // Start from the root
+    let currentNode = this.root;
+
+    while (true) {
+      // We haven't found the value, abort
+      if (currentNode === null) return;
+      // We've found the value, currentNode is set
+      if (value === currentNode.value) break;
+
+      // Go deeper down the tree
+      if (value < currentNode.value) currentNode = currentNode.left;
+      else if (value > currentNode.value) currentNode = currentNode.right;
+    }
+
+    // Find the height recursively
+    return this.#heightRecur(currentNode); 
+  }
+
   // Private functions
-  // The function that kicks off the recursive process
+  // Initializes the tree
   #buildTree(array) {
     // Make sure the array's elements are unique and sorted
     const processedArray = [...new Set(array)].sort((a, b) => a - b);
     return this.#buildTreeRecur(processedArray, 0, processedArray.length - 1);
   }
 
+  // Recursive function called when initializing tree
   #buildTreeRecur(array, start, end) {
     if (start > end) return null;
 
@@ -157,6 +220,17 @@ class Tree {
     root.right = this.#buildTreeRecur(array, mid + 1, end);
 
     return root;
+  }
+
+  #heightRecur(node) {
+    // Base case
+    if (node === null) return -1; 
+
+    // Recursive step
+    const leftHeight = this.#heightRecur(node.left); 
+    const rightHeight = this.#heightRecur(node.right); 
+
+    return Math.max(leftHeight, rightHeight) + 1; 
   }
 
   // Helper function for deleting a node in the tree

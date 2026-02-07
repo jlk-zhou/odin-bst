@@ -9,8 +9,4 @@ tree.deleteItem(target);
 console.log(`------Deleted ${target} from the tree------`)
 tree.print(); 
 
-function timesTwo(n) {
-  console.log(n * 2); 
-}
-
-tree.levelOrderForEach(timesTwo)
+console.log(tree.height(6345))
