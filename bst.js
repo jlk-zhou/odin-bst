@@ -198,7 +198,24 @@ class Tree {
     }
 
     // Find the height recursively
-    return this.#heightRecur(currentNode); 
+    return this.#heightRecur(currentNode);
+  }
+
+  depth(value) {
+    let currentNode = this.root;
+    let depth = 0;
+
+    while (true) {
+      if (currentNode === null) return;
+      if (value === currentNode.value) break;
+
+      depth += 1;
+
+      if (value < currentNode.value) currentNode = currentNode.left;
+      else if (value > currentNode.value) currentNode = currentNode.right;
+    }
+
+    return depth;
   }
 
   // Private functions
@@ -224,13 +241,13 @@ class Tree {
 
   #heightRecur(node) {
     // Base case
-    if (node === null) return -1; 
+    if (node === null) return -1;
 
     // Recursive step
-    const leftHeight = this.#heightRecur(node.left); 
-    const rightHeight = this.#heightRecur(node.right); 
+    const leftHeight = this.#heightRecur(node.left);
+    const rightHeight = this.#heightRecur(node.right);
 
-    return Math.max(leftHeight, rightHeight) + 1; 
+    return Math.max(leftHeight, rightHeight) + 1;
   }
 
   // Helper function for deleting a node in the tree

@@ -9,4 +9,4 @@ tree.deleteItem(target);
 console.log(`------Deleted ${target} from the tree------`)
 tree.print(); 
 
-console.log(tree.height(6345))
+console.log(tree.depth(23))
