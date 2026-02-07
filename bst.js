@@ -19,10 +19,14 @@ class Tree {
     return this.#root;
   }
 
+  set root(newRoot) {
+    this.#root = newRoot;
+  }
+
   // The function that kicks off the recursive process
   #buildTree(array) {
     // Make sure the array's elements are unique and sorted
-    const processedArray = [...new Set(array)].sort();
+    const processedArray = [...new Set(array)].sort((a, b) => a - b);
     return this.#buildTreeRecur(processedArray, 0, processedArray.length - 1);
   }
 
@@ -50,6 +54,59 @@ class Tree {
     };
 
     prettyPrint(this.root);
+  }
+
+  includes(value) {
+    // Start from the root
+    let currentNode = this.root;
+
+    while (true) {
+      // Exit the loop either we reach the bottom
+      if (currentNode === null) return false;
+      // Or we found the value
+      if (currentNode.value === value) return true;
+
+      // Otherwise, just keep going deeper
+      if (currentNode.value < value) {
+        currentNode = currentNode.right;
+      } else if (currentNode.value > value) {
+        currentNode = currentNode.left;
+      }
+    }
+  }
+
+  insert(value) {
+    let currentNode = this.root;
+    let newNode = new Node(value);
+
+    // Insert this new node as root if tree is empty
+    if (currentNode === null) {
+      this.root = newNode;
+      return;
+    }
+
+    while (true) {
+      // If the tree is not empty, we start our journey down
+      // Start from the root node which is current
+      // If value equals current node do nothing
+      if (currentNode.value === value) return;
+
+      // Otherwise move down
+      if (value < currentNode.value) {
+        // Insert if we hit bottom
+        if (currentNode.left === null) {
+          currentNode.left = newNode;
+        }
+        // Otherwise keep going
+        currentNode = currentNode.left;
+      } else if (value > currentNode.value) {
+        // Again, insert if we hit bottom
+        if (currentNode.right === null) {
+          currentNode.right = newNode;
+        }
+        currentNode = currentNode.right;
+      }
+    }
   }
 }
 
