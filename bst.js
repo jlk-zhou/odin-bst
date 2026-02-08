@@ -218,6 +218,20 @@ class Tree {
     return depth;
   }
 
+  isBalanced() {
+    return this.#isBalancedRecur(this.root);
+  }
+
+  rebalance() {
+    const array = [];
+    this.inOrderForEach((value) => {
+      array.push(value);
+    });
+    const processedArray = [...new Set(array)].sort((a, b) => a - b);
+    
+    this.root = this.#buildTree(processedArray);
+  }
+
   // Private functions
   // Initializes the tree
   #buildTree(array) {
@@ -257,6 +271,20 @@ class Tree {
       current = current.left;
     }
     return current;
+  }
+
+  #isBalancedRecur(current) {
+    if (current === null) return true;
+
+    // Check root node
+    const leftHeight = this.#heightRecur(current.left);
+    const rightHeight = this.#heightRecur(current.right);
+    const diff = Math.abs(leftHeight - rightHeight);
+
+    if (diff > 1) return false;
+    if (this.#isBalancedRecur(current.left) === false) return false;
+    if (this.#isBalancedRecur(current.right) === false) return false;
+    return true;
   }
 }
 
