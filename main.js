@@ -1,23 +1,90 @@
 import { Tree } from "./bst.js";
 
-const s = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
-const tree = new Tree(s);
-tree.print();
+// Create a random array for the tree
+function createRandomArray(length) {
+  const array = [];
 
-console.log(tree.isBalanced());
+  for (let i = 0; i < length; i++) {
+    const randomNumber = Math.floor(Math.random() * 100);
+    array.push(randomNumber);
+  }
 
-tree.insert(105);
-tree.insert(134);
-tree.insert(168);
-tree.insert(133);
-tree.insert(132);
-tree.insert(151);
-tree.insert(156);
-tree.insert(154);
+  return array;
+}
+const array = createRandomArray(15); 
 
-tree.print();
-console.log(tree.isBalanced());
+// Generate the tree
+const tree = new Tree(array); 
+tree.print(); 
 
-tree.rebalance();
-tree.print();
-console.log(tree.isBalanced());
+// Check if the tree is balanced
+console.log(tree.isBalanced()); 
+
+// Print all elements in all four orders 
+let levelArray = []; 
+let preArray = []; 
+let postArray = []; 
+let inArray = []; 
+
+tree.levelOrderForEach((value) => {
+  levelArray.push(value); 
+}); 
+tree.preOrderForEach((value) => {
+  preArray.push(value); 
+}); 
+tree.postOrderForEach((value) => {
+  postArray.push(value); 
+}); 
+tree.inOrderForEach((value) => {
+  inArray.push(value); 
+}); 
+
+console.log(`Level order: ${levelArray}`); 
+console.log(`Pre order: ${preArray}`); 
+console.log(`Post order: ${postArray}`); 
+console.log(`In order: ${inArray}`); 
+
+// Unbalancing the tree; 
+tree.insert(101); 
+tree.insert(102); 
+tree.insert(103); 
+tree.insert(104); 
+tree.insert(105); 
+tree.insert(106); 
+tree.insert(107); 
+
+tree.print(); 
+
+// Confirm the tree is unbalanced; 
+console.log(tree.isBalanced()); 
+
+// Rebalance the tree
+tree.rebalance(); 
+tree.print(); 
+
+// Confirm the tree is rebalanced
+console.log(tree.isBalanced()); 
+
+// Print node values in all four orders again
+levelArray = []; 
+preArray = []; 
+postArray = []; 
+inArray = []; 
+
+tree.levelOrderForEach((value) => {
+  levelArray.push(value); 
+}); 
+tree.preOrderForEach((value) => {
+  preArray.push(value); 
+}); 
+tree.postOrderForEach((value) => {
+  postArray.push(value); 
+}); 
+tree.inOrderForEach((value) => {
+  inArray.push(value); 
+}); 
+
+console.log(`Level order: ${levelArray}`); 
+console.log(`Pre order: ${preArray}`); 
+console.log(`Post order: ${postArray}`); 
+console.log(`In order: ${inArray}`); 
